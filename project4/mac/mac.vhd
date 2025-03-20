@@ -15,12 +15,12 @@ architecture mac_arch of mac is
     signal a : std_logic_vector(19 downto 0) := (others => '0');
 begin
     mac: process (clk, rst)
-        variable product : unsigned(15 downto 0);
+        variable product : unsigned(19 downto 0);
     begin
         if rst = '0' then
             a <= (others => '0');
         elsif rising_edge(clk) then
-            product := unsigned(h)*unsigned(x);
+            product := resize(unsigned(h)*unsigned(x), 20);
             
             if mac_init = '1' then
                 a <= std_logic_vector(unsigned(a) + product);
