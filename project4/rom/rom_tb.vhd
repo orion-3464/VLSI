@@ -45,31 +45,37 @@ architecture rom_tb_arch of rom_tb is
                 rom_out : out  std_logic_vector(coeff_width-1 downto 0));   -- output data
     end component;
     
-    signal clk : std_logic := '0';
-    signal en      : std_logic := '1';
+    signal clk, en : std_logic := '0';
     signal addr    : std_logic_vector(2 downto 0) := "000";
     signal rom_out : std_logic_vector(7 downto 0) := (others => '0');
     
+    constant CLK_PERIOD : time := 20 ns;  -- Clock period (10 ns high, 10 ns low)
 begin
-uut: rom port map ( clk, en, addr, rom_out );
+    -- Instantiate the ROM
+    uut: rom port map ( clk, en, addr, rom_out );
 
-testing: process is
-begin
-    wait for 10 ns;
-    for i in 0 to 7 loop
+    -- Clock generation process
+    clk_process: process
+    begin
         clk <= '0';
-        wait for 10 ns;
-        
-        
+        wait for CLK_PERIOD / 2;
         clk <= '1';
-        addr <= std_logic_vector(to_unsigned(i, 3));
-        wait for 10 ns;
-        
-        
-    end loop;
-    std.env.stop;
-end process;
+        wait for CLK_PERIOD / 2;
+    end process;
 
+    -- Stimulus process
+    testing: process
+    begin
+        en <= '1';  -- Enable the ROM
+
+        -- Loop through all 3-bit addresses (0 to 7)
+        for i in 0 to 7 loop
+            addr <= std_logic_vector(to_unsigned(i, 3));  -- Update address
+            wait for CLK_PERIOD;  -- Wait for one clock cycle
+        end loop;
+
+        -- Stop the simulation
+        std.env.stop;
+    end process;
 
 end rom_tb_arch;
-
