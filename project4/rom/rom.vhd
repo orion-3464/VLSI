@@ -1,4 +1,4 @@
-ilibrary IEEE;
+library IEEE;
 use IEEE.STD_LOGIC_1164.ALL;
 use IEEE.NUMERIC_STD.ALL;
 
@@ -16,17 +16,17 @@ architecture rom_arch of rom is
     signal rom : rom_type:= ("00001000", "00000111", "00000110", "00000101", "00000100", "00000011", "00000010",
                              "00000001");      				            -- initialization of rom with user data                 
 
-    signal rdata : std_logic_vector(coeff_width-1 downto 0) := (others => '0');
+    signal rdata : std_logic_vector(coeff_width-1 downto 0) ;
 begin
-    rdata <= rom(to_integer(unsigned(addr)));
-
     process (clk)
     begin
         if rising_edge(clk) then
             if (en = '1') then
-                rom_out <= rdata;
+                rdata <= rom(to_integer(unsigned(addr)));
             end if;
         end if;
-    end process;		
+    end process;
+    
+    rom_out <= rdata;		
 end rom_arch;
 
