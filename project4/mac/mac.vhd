@@ -8,19 +8,19 @@ entity mac is
         clk            :   in std_logic;
         rst            :   in std_logic;
         h, x           :   in std_logic_vector(7 downto 0);
-        mac_out        :   out std_logic_vector(19 downto 0));
+        mac_out        :   out std_logic_vector(18 downto 0));
 end mac;    
 
 architecture mac_arch of mac is
-    signal a : std_logic_vector(19 downto 0) := (others => '0');
+    signal a : std_logic_vector(18 downto 0) := (others => '0');
 begin
     mac: process (clk, rst)
-        variable product : unsigned(19 downto 0);
+        variable product : unsigned(18 downto 0);
     begin
         if rst = '0' then
             a <= (others => '0');
         elsif rising_edge(clk) then
-            product := resize(unsigned(h)*unsigned(x), 20);
+            product := resize(unsigned(h)*unsigned(x), 19);
             
             if mac_init = '1' then
                 a <= std_logic_vector(unsigned(a) + product);

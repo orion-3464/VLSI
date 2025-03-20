@@ -13,12 +13,12 @@ architecture mac_tb_arch of mac_tb is
             clk            :   in std_logic;
             rst            :   in std_logic;
             h, x           :   in std_logic_vector(7 downto 0);
-            mac_out        :   out std_logic_vector(19 downto 0));
+            mac_out        :   out std_logic_vector(18 downto 0));
     end component;
     
     signal mac_init, clk, rst : std_logic := '0';
     signal h, x               : std_logic_vector(7 downto 0) := (others => '0');
-    signal mac_out            : std_logic_vector(19 downto 0) := (others => '0'); 
+    signal mac_out            : std_logic_vector(18 downto 0) := (others => '0'); 
       
     constant clk_period: time := 20 ns;
 begin

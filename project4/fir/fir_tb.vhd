@@ -12,11 +12,11 @@ architecture fir_tb_arch of fir_tb is
             clk, rst, valid_in : in std_logic;
             x                  : in std_logic_vector(7 downto 0);
             valid_out          : out std_logic;
-            y                  : out std_logic_vector(19 downto 0));
+            y                  : out std_logic_vector(18 downto 0));
     end component;
     
     signal clk, rst, valid_in, valid_out : std_logic := '0';
-    signal y                             : std_logic_vector(19 downto 0) := (others => '0');
+    signal y                             : std_logic_vector(18 downto 0) := (others => '0');
     signal x                             : std_logic_vector(7 downto 0) := (others => '0');
     
 begin

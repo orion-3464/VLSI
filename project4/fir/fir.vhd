@@ -7,7 +7,7 @@ entity fir is
         clk, rst, valid_in : in std_logic;
         x                  : in std_logic_vector(7 downto 0);
         valid_out          : out std_logic;
-        y                  : out std_logic_vector(19 downto 0));
+        y                  : out std_logic_vector(18 downto 0));
 end fir;
 
 architecture fir_arch of fir is
@@ -44,7 +44,7 @@ architecture fir_arch of fir is
             clk            :   in std_logic;
             rst            :   in std_logic;
             h, x           :   in std_logic_vector(7 downto 0);
-            mac_out        :   out std_logic_vector(19 downto 0));
+            mac_out        :   out std_logic_vector(18 downto 0));
     end component;
     
         signal rom_addr, ram_addr           : std_logic_vector(2 downto 0);
