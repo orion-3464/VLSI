@@ -14,7 +14,8 @@ architecture ctrl_unit_tb_arch of ctrl_unit_tb is
             mac_init, we, en            : out std_logic);
     end component;
 
-    signal clk, rst, valid_in, mac_init, we, en : std_logic := '0';
+    signal clk, valid_in, we, en                : std_logic := '0';
+    signal rst, mac_init                        : std_logic := '1';
     signal rom_address, ram_address             : std_logic_vector(2 downto 0) := "000";
      
     constant clk_period : time := 20 ns;      
