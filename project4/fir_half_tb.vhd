@@ -32,20 +32,28 @@ begin
 end process;
 
 testing: process
-begin
-    wait for clk_period;
-    
+begin    
     rst <= '1';
     valid_in <= '1';
     x <= X"01";
     wait for clk_period;
     
-    for i in 0 to 8 loop
+    for i in 0 to 20 loop
         rst <= '1';
         valid_in <= '0';
         wait for clk_period;
     end loop;
     
+    rst <= '1';
+    valid_in <= '1';
+    x <= X"02";
+    wait for clk_period;
+    
+    for i in 0 to 10 loop
+        rst <= '1';
+        valid_in <= '0';
+        wait for clk_period;
+    end loop;
     std.env.stop;
 end process;
 end fir_half_tb_arch;
