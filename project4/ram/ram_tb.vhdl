@@ -35,49 +35,102 @@ begin
         clk <= '0';
         wait for clk_period / 2;
     end process;
-        
-    addr_count: process
-    begin 
-        for counter in 7 downto 0 loop
-            addr <= std_logic_vector(to_unsigned(counter,3));
-            wait for clk_period;
-        end loop;
-    end process;
-        
+    
     testing: process
     begin
         en <= '1';
         we <= '1';
+        addr <= "111";
         di <= X"01";
         wait for clk_period;
         
-        for i in 0 to 6 loop
+        for i in 6 downto 0 loop
             we <= '0';
-            di <= X"02";
-            wait for clk_period;
-        end loop;
-        
-        en <= '1';
-        we <= '1';
-        di <= X"02";
-        wait for clk_period;
-        
-        for i in 0 to 6 loop
-            we <= '0';
-            di <= X"03";
-            wait for clk_period;
-        end loop;
-        
-        en <= '1';
-        we <= '1';
-        di <= X"03";
-        wait for clk_period;
-        
-        for i in 0 to 6 loop
-            we <= '0';
+            addr <= std_logic_vector(TO_UNSIGNED(i, 3));
             di <= X"04";
             wait for clk_period;
         end loop;
+        
+        we <= '1';
+        addr <= "111";
+        di <= X"02";
+        wait for clk_period;
+        
+        for i in 6 downto 0 loop
+            we <= '0';
+            addr <= std_logic_vector(TO_UNSIGNED(i, 3));
+            di <= X"05";
+            wait for clk_period;
+        end loop;
+        
+        we <= '1';
+        addr <= "111";
+        di <= X"03";
+        wait for clk_period;
+        
+        for i in 6 downto 0 loop
+            we <= '0';
+            addr <= std_logic_vector(TO_UNSIGNED(i, 3));
+            di <= X"06";
+            wait for clk_period;
+        end loop;
+        
+        we <= '1';
+        addr <= "111";
+        di <= X"04";
+        wait for clk_period;
+        
+        for i in 6 downto 0 loop
+            we <= '0';
+            addr <= std_logic_vector(TO_UNSIGNED(i, 3));
+            di <= X"07";
+            wait for clk_period;
+        end loop;
     end process;
+    
+        
+--    addr_count: process
+--    begin 
+--        for counter in 7 downto 0 loop
+--            addr <= std_logic_vector(to_unsigned(counter,3));
+--            wait for clk_period;
+--        end loop;
+--    end process;
+        
+--    testing: process
+--    begin
+--        en <= '1';
+--        we <= '1';
+--        di <= X"01";
+--        wait for clk_period;
+        
+--        for i in 0 to 6 loop
+--            we <= '0';
+--            di <= X"02";
+--            wait for clk_period;
+--        end loop;
+        
+--        en <= '1';
+--        we <= '1';
+--        di <= X"02";
+--        wait for clk_period;
+        
+--        for i in 0 to 6 loop
+--            we <= '0';
+--            di <= X"03";
+--            wait for clk_period;
+--        end loop;
+        
+--        en <= '1';
+--        we <= '1';
+--        di <= X"03";
+--        wait for clk_period;
+        
+--        for i in 0 to 6 loop
+--            we <= '0';
+--            di <= X"04";
+--            wait for clk_period;
+--        end loop;
+--    end process;
 
 end ram_tb_arch;
