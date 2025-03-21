@@ -19,7 +19,6 @@ architecture ram_arch of ram is
     
 begin
     process (clk)
-    variable input: std_logic_vector(7 downto 0);
     begin
         if rising_edge(clk) then
             if en = '1' then
