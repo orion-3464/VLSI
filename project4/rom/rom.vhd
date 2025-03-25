@@ -29,4 +29,3 @@ begin
     
     rom_out <= rdata;		
 end rom_arch;
-

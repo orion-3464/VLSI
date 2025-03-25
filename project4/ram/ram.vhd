@@ -23,10 +23,10 @@ begin
         if rising_edge(clk) then
             if en = '1' then
                 if we = '1' then				            -- write operation
-                    for i in 0 to 6 loop
-                        RAM(i) <= RAM(i+1);
+                    for i in 1 to 7 loop
+                        RAM(i) <= RAM(i-1);
                     end loop;
-                    RAM(7) <= di;
+                    RAM(0) <= di;
                     do <= di;
                 else 
                     do <= RAM(to_integer(unsigned(addr)));

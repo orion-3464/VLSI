@@ -6,7 +6,8 @@ entity ctrl_unit is
     port (
         clk, rst, valid_in          : in std_logic;
         rom_address, ram_address    : out std_logic_vector(2 downto 0);
-        mac_init, we, en            : out std_logic);
+        we, en                      : out std_logic;
+        mac_init, valid_out         : out std_logic);
 end ctrl_unit;
 
 architecture ctrl_unit_arch of ctrl_unit is
@@ -23,22 +24,27 @@ begin
         elsif rising_edge(clk) then
             if valid_in = '1' then
                 we <= '1';
+                count <= count - 1;
+                mac_init <= '0';
             else
                 we <= '0';
+                mac_init <= '1';
             end if;
             
             if count = 0 then
-                mac_init <= '0';
-                count <= "111";
-            else
                 mac_init <= '1';
+                count <= "111";
+            elsif count < 7 then
                 count <= count - 1;
             end if;
                 
-            ram_address <= std_logic_vector(count);
-            rom_address <= std_logic_vector(7-count);
+            ram_address <= std_logic_vector(7-count);
+            rom_address <= std_logic_vector(count);
             en <= '1';
         end if;
     end process;
+    
+    with count select
+        valid_out <= '1' when "000",
+                     '0' when others;
 end ctrl_unit_arch;
-

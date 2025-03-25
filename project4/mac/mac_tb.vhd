@@ -77,4 +77,3 @@ begin
     std.env.stop;
 end process;
 end mac_tb_arch;
-

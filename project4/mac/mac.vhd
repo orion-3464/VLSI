@@ -31,4 +31,3 @@ begin
     end process;
     mac_out <= a;
 end mac_arch;
-
