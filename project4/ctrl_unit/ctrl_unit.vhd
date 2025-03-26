@@ -45,6 +45,6 @@ begin
     end process;
     
     with count select
-        valid_out <= '1' when "000",
+        valid_out <= '1' when "101",
                      '0' when others;
 end ctrl_unit_arch;
