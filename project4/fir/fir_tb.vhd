@@ -37,7 +37,7 @@ begin
 -- first round    
     rst <= '1';
     valid_in <= '1';
-    x <= X"01";
+    x <= X"D0";
     wait for clk_period;
     
     for i in 0 to 6 loop
@@ -48,7 +48,7 @@ begin
 -- second round    
     rst <= '1';
     valid_in <= '1';
-    x <= X"02";
+    x <= X"E7";
     wait for clk_period;
     
     for i in 0 to 6 loop
@@ -59,7 +59,7 @@ begin
 -- three round    
     rst <= '1';
     valid_in <= '1';
-    x <= X"03";
+    x <= X"20";
     wait for clk_period;
     
     for i in 0 to 6 loop
@@ -67,6 +67,64 @@ begin
         valid_in <= '0';
         wait for clk_period;
     end loop;
+    
+    
+    rst <= '1';
+    valid_in <= '1';
+    x <= X"E9";
+    wait for clk_period;
+    
+    for i in 0 to 6 loop
+        rst <= '1';
+        valid_in <= '0';
+        wait for clk_period;
+    end loop;
+
+    rst <= '1';
+    valid_in <= '1';
+    x <= X"A1";
+    wait for clk_period;
+    
+    for i in 0 to 6 loop
+        rst <= '1';
+        valid_in <= '0';
+        wait for clk_period;
+    end loop;
+
+    rst <= '1';
+    valid_in <= '1';
+    x <= X"18";
+    wait for clk_period;
+    
+    for i in 0 to 6 loop
+        rst <= '1';
+        valid_in <= '0';
+        wait for clk_period;
+    end loop;
+
+    rst <= '1';
+    valid_in <= '1';
+    x <= X"47";
+    wait for clk_period;
+    
+    for i in 0 to 6 loop
+        rst <= '1';
+        valid_in <= '0';
+        wait for clk_period;
+    end loop;
+
+    rst <= '1';
+    valid_in <= '1';
+    x <= X"8C";
+    wait for clk_period;
+    
+    for i in 0 to 6 loop
+        rst <= '1';
+        valid_in <= '0';
+        wait for clk_period;
+    end loop;
+    
+    
 -- reset    
     valid_in <= '1';
     x <= X"02";
