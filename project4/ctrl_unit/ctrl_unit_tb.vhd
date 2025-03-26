@@ -11,17 +11,18 @@ architecture ctrl_unit_tb_arch of ctrl_unit_tb is
         port (
             clk, rst, valid_in          : in std_logic;
             rom_address, ram_address    : out std_logic_vector(2 downto 0);
-            mac_init, we, en            : out std_logic);
+            we, en                      : out std_logic;
+            mac_init, valid_out         : out std_logic);
     end component;
 
     signal clk, valid_in, rst                   : std_logic := '0';
     signal we, en                               : std_logic;
-    signal mac_init                             : std_logic;
+    signal mac_init, valid_out                  : std_logic;
     signal rom_address, ram_address             : std_logic_vector(2 downto 0);
      
     constant clk_period : time := 20 ns;      
 begin
-uut: ctrl_unit port map ( clk, rst, valid_in, rom_address, ram_address, mac_init, we, en );
+uut: ctrl_unit port map ( clk, rst, valid_in, rom_address, ram_address, we, en, mac_init, valid_out );
 
 clock: process
 begin
@@ -35,6 +36,16 @@ end process;
 testing: process
 begin
     rst <= '1';
+--    valid_in <= '0';
+--    wait for clk_period;
+    
+--    rst <= '1';
+--    valid_in <= '0';
+--    wait for clk_period;
+    
+--    rst <= '1';
+--    valid_in <= '0';
+--    wait for clk_period;
     
     valid_in <= '1';
     
@@ -53,7 +64,18 @@ begin
         valid_in <= '0';
         wait for clk_period;
     end loop;
+
+-- reset
+    rst <= '0';
+    valid_in <= '1';
     
+    wait for clk_period;
+    
+    rst <= '1';
+    for i in 0 to 6 loop
+        valid_in <= '0';
+        wait for clk_period;
+    end loop;    
 
     std.env.stop;
 end process;
