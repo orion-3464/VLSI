@@ -24,18 +24,18 @@ architecture fir_arch of fir is
         
         port (  clk  : in std_logic;
                 we   : in std_logic;                                    
-                en   : in std_logic;                    
+                en   : in std_logic;				                    
                 addr : in std_logic_vector(2 downto 0);                 
-                di   : in std_logic_vector(data_width-1 downto 0);
+                di   : in std_logic_vector(data_width-1 downto 0);		
                 do   : out std_logic_vector(data_width-1 downto 0));    
     end component;
     
     component rom is
-        generic ( coeff_width : integer := 8 );              
+        generic ( coeff_width : integer := 8 );  				            
         
         Port (  clk : in  std_logic;
-                en : in  std_logic;                            
-                addr : in  std_logic_vector(2 downto 0);        
+                en : in  std_logic;				                            
+                addr : in  std_logic_vector(2 downto 0);			        
                 rom_out : out  std_logic_vector(coeff_width-1 downto 0));   
     end component;
     
@@ -53,9 +53,8 @@ architecture fir_arch of fir is
     signal ram_out, rom_out                 : std_logic_vector(7 downto 0) := (others => '0');
     signal mac_init_reg1, mac_init_reg2     : std_logic := '1';
     signal en_reg, we_reg                   : std_logic := '1';
-    signal valid_out_reg1                   : std_logic := '0';
 begin
-    ctrl: ctrl_unit  port map ( clk, rst, valid_in, rom_addr_reg, ram_addr_reg, we_reg, en_reg, mac_init_reg1, valid_out_reg1 );
+    ctrl: ctrl_unit  port map ( clk, rst, valid_in, rom_addr_reg, ram_addr_reg, we_reg, en_reg, mac_init_reg1, valid_out );
     ram_mem: ram port map ( clk, we_reg, en_reg, ram_addr_reg, x, ram_out );
     rom_mem: rom port map ( clk, en_reg, rom_addr_reg, rom_out );
     m: mac port map ( mac_init_reg2, clk, rst, rom_out, ram_out, y );
@@ -64,7 +63,6 @@ begin
     begin
         if rising_edge(clk) then
             mac_init_reg2 <= mac_init_reg1;
-            valid_out <= valid_out_reg1;
         end if;
     end process;
 end fir_arch;
