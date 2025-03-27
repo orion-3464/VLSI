@@ -11,15 +11,17 @@ entity ctrl_unit is
 end ctrl_unit;
 
 architecture ctrl_unit_arch of ctrl_unit is
-    signal count : unsigned(2 downto 0) := "111";    
+    signal count        : unsigned(2 downto 0) := "111";
+    signal is_reseted   : std_logic := '0';
 begin
     control: process (clk,rst)
     begin
-        if rst = '0' then
+        if falling_edge(rst) then
             count <= "111";
             en <= '0';
             we <= '0';
             mac_init <= '0';
+            is_reseted <= '1';
             
         elsif rising_edge(clk) then
             if valid_in = '1' then
@@ -37,14 +39,19 @@ begin
             elsif count < 7 then
                 count <= count - 1;
             end if;
+            
+            if count = 4 then 
+                is_reseted <= '0';
+            end if;
                 
             ram_address <= std_logic_vector(7-count);
-            rom_address <= std_logic_vector(count);
+            rom_address <= std_logic_vector(7-count);
             en <= '1';
         end if;
     end process;
     
-    with count select
-        valid_out <= '1' when "101",
-                     '0' when others;
+    valid_out <= '1' when (count = "101" and is_reseted = '0') else
+                 '0';
+                 
+                  
 end ctrl_unit_arch;
