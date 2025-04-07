@@ -35,4 +35,3 @@ begin
         end if;
     end process;   
 end ram_arch;
-
