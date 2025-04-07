@@ -129,16 +129,28 @@ begin
     valid_in <= '1';
     x <= X"02";
     
-    wait for clk_period / 2;
+    wait for clk_period;
     rst <= '0';
-    wait for clk_period / 2;
+    valid_in <= '0';
+    wait for clk_period;
+    
+    for i in 0 to 5 loop
+        rst <= '1';
+        valid_in <= '0';
+        wait for clk_period;
+    end loop;
+-- fourth round    
+    rst <= '1';
+    valid_in <= '1';
+    x <= X"02";
+    wait for clk_period;
     
     for i in 0 to 6 loop
         rst <= '1';
         valid_in <= '0';
         wait for clk_period;
     end loop;
--- fourth round    
+    
     rst <= '1';
     valid_in <= '1';
     x <= X"02";
