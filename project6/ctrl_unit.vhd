@@ -218,6 +218,8 @@ begin
                 wr_en <= '0';
                 rd_en <= '0';
                 image_finished <= '0';
+                col_fifo_count <= (others => '0');
+                row_fifo_count <= (others => '0');
                 col_count <= (others => '0');
                 row_count <= (others => '0');
                 pixel_out <= (others => '0');
